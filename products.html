@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Our Products</h2>
+
+    <form method="GET" action="/products">
+        <input type="text" name="search" placeholder="Search pots..." value="{{ search }}">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if products|length == 0 %}
+        <p>No pots found.</p>
+    {% endif %}
+
+    {% for p in products %}
+    <div class="product">
+        <img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}" width="150">
+        <p>{{ p.name }}</p>
+        <p>Rs. {{ p.price }}</p>
+        <form method="POST" action="/add/{{ p.id }}">
+            <button type="submit">Add to Cart</button>
+        </form>
+    </div>
+    {% endfor %}
+{% endblock %}

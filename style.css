@@ -1,0 +1,42 @@
+body {
+    background-color: white;
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+h1, h2, h3 {
+    color: green;
+}
+
+.navbar {
+    background-color: #dddddd;
+    padding: 10px;
+}
+
+.navbar a {
+    margin-right: 15px;
+    color: black;
+}
+
+.content {
+    margin-top: 20px;
+}
+
+.product {
+    display: inline-block;
+    border: 1px solid black;
+    padding: 10px;
+    margin: 10px;
+    width: 170px;
+    text-align: center;
+    vertical-align: top;
+}
+
+.success {
+    color: green;
+}
+
+.footer {
+    margin-top: 40px;
+    font-size: 12px;
+}

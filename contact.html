@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Contact Us</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% for m in messages %}
+            <p class="success">{{ m }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="/contact" onsubmit="return checkContactForm()">
+        <p>Name:<br>
+        <input type="text" name="name" id="name"></p>
+
+        <p>Email:<br>
+        <input type="email" name="email" id="email"></p>
+
+        <p>Message:<br>
+        <textarea name="message" id="message" rows="5" cols="40"></textarea></p>
+
+        <button type="submit">Submit</button>
+    </form>
+{% endblock %}

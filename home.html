@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Welcome to Plant Pot Store</h2>
+    <p>We sell simple and affordable pots for your plants. Have a look at some of our pots below.</p>
+
+    {% for p in products %}
+    <div class="product">
+        <img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}" width="150">
+        <p>{{ p.name }}</p>
+        <p>Rs. {{ p.price }}</p>
+    </div>
+    {% endfor %}
+
+    <p><a href="/products">See all products</a></p>
+{% endblock %}
